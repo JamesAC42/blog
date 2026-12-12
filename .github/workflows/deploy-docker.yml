@@ -41,6 +41,7 @@ jobs:
           push: true
           build-args: |
             NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+            NEXT_PUBLIC_BUILD_SHA=${{ github.sha }}
           tags: |
             ghcr.io/jamesac42/blog:${{ github.sha }}
             ghcr.io/jamesac42/blog:latest

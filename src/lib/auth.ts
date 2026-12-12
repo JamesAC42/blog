@@ -11,10 +11,14 @@ export const SESSION_DAYS = 7;
 
 export type AdminSession = { sub: string };
 
+let warnedShortSecret = false;
+
 function getJwtSecret(): Uint8Array {
   const secret = process.env.JWT_SECRET;
-  if (!secret || secret.length < 32) {
-    throw new Error("JWT_SECRET is not set (or is shorter than 32 characters)");
+  if (!secret) throw new Error("JWT_SECRET is not set");
+  if (secret.length < 32 && !warnedShortSecret) {
+    warnedShortSecret = true;
+    console.warn("[auth] JWT_SECRET is shorter than 32 characters; use a longer random value");
   }
   return new TextEncoder().encode(secret);
 }

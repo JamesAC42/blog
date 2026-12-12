@@ -84,6 +84,8 @@ function fuzzy(d: GqlDate | undefined): string | null {
   return d && d.year ? `${pad(d.year, 4)}-${pad(d.month || 1)}-${pad(d.day || 1)}` : null;
 }
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+/** Only a plain hex colour is kept: the value ends up in a style on the page. */
+const hexColour = (c: unknown): string | null => (typeof c === "string" && /^#[0-9a-f]{3,8}$/i.test(c) ? c : null);
 
 /** API answer -> the cached list. Adult entries are left out here. Null when the answer has no list. */
 export function normaliseAnilist(src: GqlAnilist): AnilistList | null {
@@ -113,8 +115,8 @@ export function normaliseAnilist(src: GqlAnilist): AnilistList | null {
         s: STATUS[e.status] ?? "plan",
         sc: e.score || 0,
         g: (m.genres ?? []).filter((g) => typeof g === "string" && g),
-        c: m.coverImage?.color || null,
-        u: m.siteUrl,
+        c: hexColour(m.coverImage?.color),
+        u: `https://anilist.co/anime/${Number(m.id)}`,
         upd: dayOf(e.updatedAt),
         done: fuzzy(e.completedAt),
         st: studio || null,

@@ -1,14 +1,19 @@
 /*
  * posts-admin: save, publish, schedule, unpublish, slugs and revisions, against a
- * real database (TEST_DATABASE_URL, default: the editor worker's own copy of the
- * seeded database). Every post made here is deleted again at the end.
+ * real database. These tests run only when TEST_DATABASE_URL names a migrated
+ * Postgres database (never the production one); every post made here is deleted
+ * again at the end.
+ *
+ *   TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:5433/blog_test npm test
  */
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
 import path from "path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-process.env.DATABASE_URL = process.env.TEST_DATABASE_URL ?? "postgresql://postgres@127.0.0.1:5433/blog_editor";
+const TEST_DB = process.env.TEST_DATABASE_URL;
+if (TEST_DB) process.env.DATABASE_URL = TEST_DB;
+const describeDb = describe.skipIf(!TEST_DB);
 
 type Admin = typeof import("@/lib/content/posts-admin");
 type Posts = typeof import("@/lib/content/posts");
@@ -30,6 +35,7 @@ async function newPost(over: Partial<import("@/lib/content/schema").PostDraft> =
 }
 
 beforeAll(async () => {
+  if (!TEST_DB) return;
   A = await import("@/lib/content/posts-admin");
   P = await import("@/lib/content/posts");
   S = await import("@/lib/content/schema");
@@ -37,11 +43,12 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  if (!TEST_DB) return;
   for (const id of made) await A.deletePost(id);
   await prisma.$disconnect();
 });
 
-describe("create", () => {
+describeDb("create", () => {
   it("makes an empty draft with a temporary unique slug and its own body path", async () => {
     const post = await newPost();
     expect(post.state).toBe("draft");
@@ -55,7 +62,7 @@ describe("create", () => {
   });
 });
 
-describe("save", () => {
+describeDb("save", () => {
   it("autosave of a draft stores the working copy and keeps the row current", async () => {
     const post = await newPost();
     const slug = `${tag}-first-words`;
@@ -85,7 +92,7 @@ describe("save", () => {
   });
 });
 
-describe("publish", () => {
+describeDb("publish", () => {
   it("refuses an incomplete post with per-field issues", async () => {
     const post = await newPost();
     const r = await A.savePost(post.id, draftOf({}), "publish");
@@ -157,14 +164,14 @@ describe("publish", () => {
   it("never puts a published post in the future", () => {
     const now = new Date("2026-03-04T08:00:00Z");
     const draft = draftOf({ date: "2026-03-04" });
-    expect(A.publishTime(draft, { status: "DRAFT", publishedAt: null }, now)).toEqual(now);
-    expect(A.publishTime(draftOf({ date: "2026-04-01" }), { status: "DRAFT", publishedAt: null }, now)).toEqual(now);
-    expect(A.publishTime(draftOf({ date: "" }), { status: "DRAFT", publishedAt: null }, now)).toEqual(now);
-    expect(A.publishTime(draftOf({ date: "2026-03-01" }), { status: "DRAFT", publishedAt: null }, now).toISOString()).toBe("2026-03-01T12:00:00.000Z");
+    expect(A.publishTime(draft, { publishedAt: null }, now)).toEqual(now);
+    expect(A.publishTime(draftOf({ date: "2026-04-01" }), { publishedAt: null }, now)).toEqual(now);
+    expect(A.publishTime(draftOf({ date: "" }), { publishedAt: null }, now)).toEqual(now);
+    expect(A.publishTime(draftOf({ date: "2026-03-01" }), { publishedAt: null }, now).toISOString()).toBe("2026-03-01T12:00:00.000Z");
   });
 });
 
-describe("schedule and unpublish", () => {
+describeDb("schedule and unpublish", () => {
   it("schedules only for a future time; a scheduled post is not public", async () => {
     const post = await newPost();
     const slug = `${tag}-later`;
@@ -190,7 +197,7 @@ describe("schedule and unpublish", () => {
   });
 });
 
-describe("revisions", () => {
+describeDb("revisions", () => {
   it("autosave keeps one version per five minutes; save and publish always keep one", async () => {
     const post = await newPost();
     const t0 = new Date();
@@ -219,7 +226,7 @@ describe("revisions", () => {
   });
 });
 
-describe("posts from the previous site", () => {
+describeDb("posts from the previous site", () => {
   it("builds the working copy from the row and its old body file", async () => {
     const post = await newPost();
     const legacy = `blog/legacy-${tag}.md`;
@@ -234,9 +241,30 @@ describe("posts from the previous site", () => {
     expect(await A.deletePost(post.id)).toBe(true);
     expect(existsSync(path.join(process.cwd(), "content", legacy))).toBe(false);
   });
+
+  it("publishing an old post again keeps its original date and time", async () => {
+    const post = await newPost();
+    // the previous site stored paths relative to the app folder
+    const legacy = `content/blog/legacy2-${tag}.md`;
+    writeFileSync(path.join(process.cwd(), legacy), "old body");
+    const when = new Date("2025-09-10T15:00:00Z");
+    await prisma.blogPost.update({ where: { id: post.id }, data: { markdownPath: legacy, title: "Old two", slug: `${tag}-old-two`, publishedAt: when } });
+    await prisma.$executeRaw`UPDATE "BlogPost" SET draft = NULL WHERE id = ${post.id}`;
+    const got = await A.getAdminPost(post.id);
+    expect(got?.post.state).toBe("draft");
+    expect(got?.post.date).toBe("2025-09-10");
+    expect(got?.draft.date).toBe("2025-09-10");
+    expect(got?.draft.markdown).toBe("old body");
+    const r = await A.savePost(post.id, got!.draft, "publish");
+    expect(r.ok).toBe(true);
+    const after = await prisma.blogPost.findUniqueOrThrow({ where: { id: post.id } });
+    expect(after.publishedAt?.toISOString()).toBe(when.toISOString());
+    expect((await P.getPublishedPost(`${tag}-old-two`))?.markdown).toBe("old body");
+    rmSync(path.join(process.cwd(), legacy), { force: true });
+  });
 });
 
-describe("delete", () => {
+describeDb("delete", () => {
   it("removes the row, its revisions and the body file", async () => {
     const post = await newPost();
     await A.savePost(post.id, draftOf({ title: "D", slug: `${tag}-del`, markdown: "x" }), "publish");

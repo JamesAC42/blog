@@ -1,5 +1,6 @@
 node_modules
 .next
+.next-*
 .cache
 content
 .env*
@@ -7,8 +8,6 @@ content
 # Sample content for local development. It never ships in the production image.
 prisma/seed
 prisma/seed.ts
-# Tests and their output
-e2e
+# Tests
 tests
-playwright-report
-test-results
+vitest.config.ts
