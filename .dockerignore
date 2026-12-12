@@ -4,3 +4,11 @@ node_modules
 content
 .env*
 .git
+# Sample content for local development. It never ships in the production image.
+prisma/seed
+prisma/seed.ts
+# Tests and their output
+e2e
+tests
+playwright-report
+test-results

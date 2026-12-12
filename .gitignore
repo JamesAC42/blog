@@ -43,3 +43,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tests
+/playwright-report/
+/test-results/
+
+# extra dev build folders (NEXT_DIST_DIR)
+/.next-*/

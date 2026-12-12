@@ -1,0 +1,29 @@
+.gx-act { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px 32px; max-width: 100%; color: var(--ink); }
+.gx-main { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.gx-fig { display: block; max-width: 100%; overflow: hidden; border-radius: 2px; outline-offset: 6px; touch-action: manipulation; }
+.gx-svg { display: block; overflow: visible; -webkit-tap-highlight-color: transparent; }
+.gx-ax text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.gx-dots circle { fill: var(--faint); }
+.gx-m1 { fill: var(--muted); }
+.gx-m2 { fill: color-mix(in srgb, var(--ink) 75%, var(--bg)); }
+.gx-full path { fill: var(--ink); }
+.gx-hot rect { fill: var(--accent); }
+.gx-ring { fill: none; stroke: var(--accent); stroke-width: 1px; pointer-events: none; }
+.gx-hair { stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 1px; shape-rendering: crispEdges; pointer-events: none; }
+.gx-cap { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-family: var(--mono); font-size: 11px; line-height: 16px; color: var(--muted); }
+.gx-key { display: inline-flex; align-items: center; gap: 6px; }
+.gx-key svg { display: block; }
+.gx-key .k0 { fill: var(--faint); } .gx-key .k1 { fill: var(--muted); }
+.gx-key .k2 { fill: color-mix(in srgb, var(--ink) 75%, var(--bg)); } .gx-key .k3 { fill: var(--ink); } .gx-key .k4 { fill: var(--accent); }
+.gx-ro { flex: 0 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 18px; align-items: start; max-width: 100%; }
+.gx-led { display: block; overflow: visible; }
+.gx-led circle { fill: var(--faint); transition: fill .08s linear; }
+.gx-led circle.gx-on { fill: var(--accent); }
+.gx-led circle.gx-hd { fill: color-mix(in srgb, var(--accent) 45%, transparent); }
+.gx-lines { min-width: 0; }
+.gx-lines p { margin: 0; font-family: var(--mono); font-size: 11px; line-height: 16px; letter-spacing: var(--tr-mono, 0); color: var(--muted); font-variant-numeric: tabular-nums; }
+.gx-lines .gx-l1 { color: var(--ink); }
+.gx-replay { grid-column: 2; justify-self: start; margin: 4px 0 0; padding: 0; border: 0; background: none; font: inherit; font-family: var(--mono); font-size: 11px; line-height: 16px; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.gx-replay:hover { color: var(--ink); text-decoration-color: var(--accent); }
+.gx-replay:focus-visible, .gx-fig:focus-visible { outline: 1px solid var(--accent); }
+@media (prefers-reduced-motion: reduce) { .gx-led circle { transition: none; } }

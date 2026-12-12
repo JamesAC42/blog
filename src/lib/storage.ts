@@ -1,4 +1,6 @@
-import { PutObjectCommand, S3Client, type PutObjectCommandInput } from "@aws-sdk/client-s3";
+import { promises as fs } from "fs";
+import path from "path";
+import { DeleteObjectCommand, PutObjectCommand, S3Client, type PutObjectCommandInput } from "@aws-sdk/client-s3";
 
 /**
  * Object storage for uploaded media. Works with Cloudflare R2 (or any
@@ -12,7 +14,26 @@ import { PutObjectCommand, S3Client, type PutObjectCommandInput } from "@aws-sdk
  *   AWS_SECRET_ACCESS_KEY   R2 API token secret
  *   AWS_S3_PUBLIC_BASE_URL  public URL that serves the bucket, e.g. https://media.jamescrovo.com
  *   AWS_S3_USE_ACL          "true" to send ACL=public-read (AWS only; R2 ignores ACLs)
+ *
+ * Without AWS_S3_BUCKET, and only outside production, files are written to
+ * content/media/ on disk and served at /media/<key>, so local development
+ * needs no bucket.
  */
+
+/** Where local-development uploads are kept. */
+export const LOCAL_MEDIA_DIR = path.join(process.cwd(), "content", "media");
+
+/** True when uploads go to local disk instead of object storage. */
+export function usesLocalStorage(): boolean {
+  return !process.env.AWS_S3_BUCKET && process.env.NODE_ENV !== "production";
+}
+
+/** Absolute path of a local media key. Refuses anything outside the media folder. */
+export function localMediaPath(key: string): string {
+  const abs = path.resolve(LOCAL_MEDIA_DIR, key);
+  if (!abs.startsWith(LOCAL_MEDIA_DIR + path.sep)) throw new StorageConfigError("Bad media key");
+  return abs;
+}
 
 type StorageConfig = {
   client: S3Client;
@@ -67,6 +88,12 @@ export function makeKey(prefix: string, fileName: string | null): string {
 
 /** Upload a request body to storage and return its public URL. */
 export async function uploadObject(key: string, body: Buffer, contentType: string): Promise<{ url: string; key: string }> {
+  if (usesLocalStorage()) {
+    const abs = localMediaPath(key);
+    await fs.mkdir(path.dirname(abs), { recursive: true });
+    await fs.writeFile(abs, body);
+    return { url: `/media/${key}`, key };
+  }
   const { client, bucket, publicBaseUrl } = getStorage();
   const params: PutObjectCommandInput = {
     Bucket: bucket,
@@ -77,4 +104,14 @@ export async function uploadObject(key: string, body: Buffer, contentType: strin
   if (process.env.AWS_S3_USE_ACL === "true") params.ACL = "public-read";
   await client.send(new PutObjectCommand(params));
   return { url: `${publicBaseUrl}/${key}`, key };
+}
+
+/** Remove an uploaded object. Missing objects are not an error. */
+export async function deleteObject(key: string): Promise<void> {
+  if (usesLocalStorage()) {
+    await fs.rm(localMediaPath(key), { force: true });
+    return;
+  }
+  const { client, bucket } = getStorage();
+  await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: key }));
 }

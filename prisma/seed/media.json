@@ -1,0 +1,167 @@
+{
+  "buckshot-g1.webp": {
+    "w": 1015,
+    "h": 779,
+    "size": 67502
+  },
+  "buckshot-g2.webp": {
+    "w": 997,
+    "h": 732,
+    "size": 68786
+  },
+  "buckshot-g3.webp": {
+    "w": 897,
+    "h": 739,
+    "size": 22014
+  },
+  "buckshot.webp": {
+    "w": 1400,
+    "h": 789,
+    "size": 74670
+  },
+  "dodec-g1.webp": {
+    "w": 932,
+    "h": 869,
+    "size": 22100
+  },
+  "dodec.webp": {
+    "w": 1400,
+    "h": 697,
+    "size": 40892
+  },
+  "hanbok-g1.webp": {
+    "w": 582,
+    "h": 793,
+    "size": 25792
+  },
+  "hanbok-g2.webp": {
+    "w": 1143,
+    "h": 801,
+    "size": 18170
+  },
+  "hanbok-g3.webp": {
+    "w": 1113,
+    "h": 882,
+    "size": 17724
+  },
+  "hanbok-g4.webp": {
+    "w": 1552,
+    "h": 1005,
+    "size": 80934
+  },
+  "hanbok-g5.webp": {
+    "w": 1600,
+    "h": 935,
+    "size": 60518
+  },
+  "hanbok.webp": {
+    "w": 1400,
+    "h": 964,
+    "size": 49012
+  },
+  "liminal.webp": {
+    "w": 630,
+    "h": 237,
+    "size": 10722
+  },
+  "nasfaq-v1-g1.webp": {
+    "w": 1600,
+    "h": 1000,
+    "size": 18620
+  },
+  "nasfaq-v1-g2.webp": {
+    "w": 1600,
+    "h": 1000,
+    "size": 85074
+  },
+  "nasfaq-v1-g3.webp": {
+    "w": 1600,
+    "h": 1000,
+    "size": 71564
+  },
+  "nasfaq-v1.webp": {
+    "w": 1400,
+    "h": 875,
+    "size": 50106
+  },
+  "negi-g1.webp": {
+    "w": 1600,
+    "h": 1217,
+    "size": 173226
+  },
+  "negi-g2.webp": {
+    "w": 1600,
+    "h": 800,
+    "size": 92814
+  },
+  "negi-g3.webp": {
+    "w": 1600,
+    "h": 1173,
+    "size": 129342
+  },
+  "negi-g4.webp": {
+    "w": 1600,
+    "h": 879,
+    "size": 66014
+  },
+  "negi-g5.webp": {
+    "w": 1600,
+    "h": 934,
+    "size": 75210
+  },
+  "negi.webp": {
+    "w": 1400,
+    "h": 698,
+    "size": 51064
+  },
+  "scraple.webp": {
+    "w": 573,
+    "h": 566,
+    "size": 8906
+  },
+  "shovel-g1.webp": {
+    "w": 1600,
+    "h": 900,
+    "size": 59476
+  },
+  "shovel-g2.webp": {
+    "w": 1600,
+    "h": 900,
+    "size": 57326
+  },
+  "shovel-g3.webp": {
+    "w": 1600,
+    "h": 900,
+    "size": 60398
+  },
+  "shovel-g4.webp": {
+    "w": 1600,
+    "h": 900,
+    "size": 68868
+  },
+  "shovel-g5.webp": {
+    "w": 1600,
+    "h": 900,
+    "size": 53666
+  },
+  "shovel.webp": {
+    "w": 1400,
+    "h": 788,
+    "size": 50118
+  },
+  "yoyomi-g1.webp": {
+    "w": 1600,
+    "h": 900,
+    "size": 107364
+  },
+  "yoyomi-g2.webp": {
+    "w": 1600,
+    "h": 900,
+    "size": 65568
+  },
+  "yoyomi.webp": {
+    "w": 1400,
+    "h": 788,
+    "size": 78536
+  }
+}

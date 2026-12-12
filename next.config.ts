@@ -1,16 +1,47 @@
 import type { NextConfig } from "next";
 
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+];
+
 const nextConfig: NextConfig = {
+  // Lets several dev servers share one checkout (each with its own NEXT_DIST_DIR).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  poweredByHeader: false,
   images: {
     remotePatterns: [
-      { protocol: "https", hostname: "**.amazonaws.com" },
-      { protocol: "https", hostname: "**.s3.amazonaws.com" },
-      { protocol: "https", hostname: "**.cloudfront.net" },
       // Cloudflare R2: r2.dev dev URLs and the custom media domain
       { protocol: "https", hostname: "**.r2.dev" },
       { protocol: "https", hostname: "**.jamescrovo.com" },
-      { protocol: "https", hostname: "s4.anilist.co" },
     ],
+  },
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // The admin and its API are private: never cached, never indexed.
+      {
+        source: "/(admin|login|api/admin)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
+  },
+  // Addresses of the previous site.
+  async redirects() {
+    return [
+      { source: "/blog", destination: "/articles", permanent: true },
+      { source: "/blog/:slug", destination: "/articles/:slug", permanent: true },
+      { source: "/projects", destination: "/#work", permanent: false },
+      { source: "/aboutme", destination: "/#about", permanent: false },
+      { source: "/journal/:path*", destination: "/", permanent: false },
+      { source: "/gallery", destination: "/", permanent: false },
+    ];
   },
 };
 

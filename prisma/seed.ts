@@ -1,213 +1,184 @@
-import { PrismaClient } from "@prisma/client";
+/*
+ * Sample content for LOCAL DEVELOPMENT ONLY.
+ *
+ * This fills an empty local database with the content of the design mockup
+ * (site copy, projects, screenshots, posts and one long sample article) so every
+ * page has something to show and there is text to copy from.
+ *
+ * It is never part of production: the Docker image does not contain
+ * prisma/seed*, nothing runs it on deploy, and it refuses to run when
+ * NODE_ENV is "production". The live site starts empty and is filled in from
+ * the admin.
+ *
+ *   npm run seed            add the sample content
+ *   npm run seed -- --reset remove what a previous seed added, then add it again
+ */
+import { randomUUID } from "crypto";
+import { promises as fs } from "fs";
+import path from "path";
+import { PrismaClient, type Prisma } from "@prisma/client";
+import { CopyDocSchema, ProjectsDocSchema, SettingsSchema } from "../src/lib/content/schema";
+import { seedIntegrations } from "./seed/integrations";
 
 const prisma = new PrismaClient();
+const ROOT = path.join(__dirname, "..");
+const SEED = path.join(__dirname, "seed");
+const CONTENT = path.join(ROOT, "content");
+
+type SeedPost = { date: string; title: string; cat: string; mins: number };
+type SeedDraft = { id: string; date: string; title: string; cat: string; mins: number; status: string; words: number };
+type SeedContent = {
+  copy: unknown;
+  projects: unknown;
+  categories: { id: string; name: string }[];
+  aoc: Record<string, number[]>;
+  posts: SeedPost[];
+  drafts: SeedDraft[];
+};
+
+const slugify = (s: string) =>
+  s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9\s-]/g, "").trim().replace(/[\s-]+/g, "-").slice(0, 80);
+
+const SAMPLE_SLUG = "deploy-key-two-words";
+const SAMPLE_TITLE = "A deploy key that can only say two words";
+
+async function writeBody(id: string, markdown: string): Promise<string> {
+  const rel = `blog/${id}.md`;
+  const abs = path.join(CONTENT, rel);
+  await fs.mkdir(path.dirname(abs), { recursive: true });
+  await fs.writeFile(abs, markdown, "utf8");
+  return rel;
+}
+
+const stub = (title: string) =>
+  `This is a sample post for local development. Its title, "${title}", comes from the design mockup; the body is a stand-in.\n\n` +
+  `The post [${SAMPLE_TITLE}](/articles/${SAMPLE_SLUG}) shows every element an article can use.\n\n## A heading\n\nA second paragraph so the page has a table of contents and a little length.\n`;
 
 async function main() {
-  // settings
-  await prisma.settingsKV.upsert({
-    where: { key: "profile" },
-    update: {},
-    create: {
-      key: "profile",
-      value: {
-        headerText: "Hey, I'm James ⚡",
-        subHeaderText: "I build luminous software and immersive digital experiences.",
-      },
-    },
-  });
-  await prisma.settingsKV.upsert({
-    where: { key: "status" },
-    update: {},
-    create: {
-      key: "status",
-      value: {
-        mood: "Shipping",
-        watching: "Severance",
-        playing: "Factorio",
-      },
-    },
-  });
-  await prisma.settingsKV.upsert({
-    where: { key: "faq" },
-    update: {},
-    create: {
-      key: "faq",
-      value: {
-        faqs: [
-          {
-            question: "What is this space?",
-            answer: "A digital lab for my experiments—part dev log, part design journal, all drenched in neon. Expect retro hardware love and modern tooling.",
-          },
-          {
-            question: "What do you work on?",
-            answer: "Full-stack product engineering, creative tooling, and real-time systems. I gravitate toward TypeScript, Rust, and novel interfaces.",
-          },
-          {
-            question: "Can we collaborate?",
-            answer: "Absolutely. I’m excited to build thoughtful products with curious teams. Reach me anytime at hello@jamescrovo.com.",
-          },
-        ],
-      },
-    },
-  });
-  await prisma.settingsKV.upsert({
-    where: { key: "favorites" },
-    update: {},
-    create: {
-      key: "favorites",
-      value: {
-        favorites: [
-          { type: "Stack", emoji: "🛠️", value: "Next.js + Edge Functions" },
-          { type: "Editor", emoji: "⌨️", value: "Neovim + VS Code" },
-          { type: "Inspiration", emoji: "📺", value: "80s CRT glow" },
-          { type: "Tool", emoji: "🧪", value: "Playdate SDK" },
-          { type: "Coffee", emoji: "☕", value: "Single-origin pour over" },
-          { type: "Track", emoji: "🎧", value: "Tycho – Awake" },
-          { type: "Game", emoji: "🕹️", value: "Outer Wilds" },
-          { type: "Hardware", emoji: "🖥️", value: "Sony PVM CRT" },
-        ],
-      },
-    },
-  });
-  await prisma.settingsKV.upsert({
-    where: { key: "todo" },
-    update: {},
-    create: {
-      key: "todo",
-      value: {
-        todos: [
-          { id: "1", title: "Ship portfolio refresh", completed: true },
-          { id: "2", title: "Record neon CRT footage", completed: false },
-          { id: "3", title: "Write about edge rendering strategies", completed: false },
-          { id: "4", title: "Prototype MIDI visualizer", completed: true },
-          { id: "5", title: "Push OSS maintenance updates", completed: false },
-          { id: "6", title: "Add project case studies", completed: true },
-        ],
-      },
-    },
-  });
-  await prisma.settingsKV.upsert({
-    where: { key: "portfolio" },
-    update: {},
-    create: {
-      key: "portfolio",
-      value: {
-        intro: "A rotating feed of products, installations, and experiments. Each project blends tactile interfaces with atmospheric storytelling.",
-        projects: [
-          {
-            id: "jamescrovo-com",
-            title: "JamesCrovo.com",
-            summary: "Personal site engineered as a CRT-inspired single-page OS with real-time publishing workflows.",
-            workedOn: "2025-01-06T00:00:00.000Z",
-            role: "Lead developer",
-            tags: ["Next.js", "TypeScript", "Prisma", "Design Systems"],
-            body: "Rebuilt the entire stack to support live patching, admin workflows, and custom CRT UI primitives. The layout flexes down to handheld devices while keeping the neon command-center feel.",
-            images: [
-              { url: "/images/gallery/kon.jpg", caption: "CRT-inspired window manager" },
-              { url: "/images/gallery/nichijou.jpg", caption: "Admin tools for realtime edits" },
-            ],
-            links: [
-              { type: "website", label: "Live Site", url: "https://jamescrovo.com" },
-              { type: "github", label: "Source", url: "https://github.com/jamescrovo/blog" },
-            ],
-          },
-          {
-            id: "halo-lab",
-            title: "Halo Lab",
-            summary: "Audio-reactive installation mapping halos across cascading displays and volumetric light.",
-            workedOn: "2024-08-15T00:00:00.000Z",
-            role: "Creative technologist",
-            tags: ["WebGL", "Three.js", "TouchDesigner"],
-            body: "Built a shader toolkit that listens to live synth inputs, then paints volumetric streaks that feel like hovering neon. Everything syncs across a fleet of displays.",
-            images: [
-              { url: "/images/gallery/japan.jpg", caption: "Light halos cascading across displays" },
-            ],
-            links: [
-              { type: "video", label: "Showreel", url: "https://jamescrovo.com/projects/halo-lab" },
-            ],
-          },
-          {
-            id: "signal-kit",
-            title: "Signal Kit",
-            summary: "Open-source toolkit for streaming telemetry dashboards wrapped in neon UI components.",
-            workedOn: "2023-04-12T00:00:00.000Z",
-            role: "Product engineer",
-            tags: ["React", "Remix", "WebSockets", "D3.js"],
-            body: "Designed a modular dashboard layer with live widgets, remote control, and quick prototyping scripts. Teams can plug in any stream and get a cinematic HUD instantly.",
-            images: [
-              { url: "/images/gallery/cookies.jpg", caption: "Signal Kit interface" },
-            ],
-            links: [
-              { type: "github", label: "GitHub", url: "https://github.com/jamescrovo/signal-kit" },
-              { type: "docs", label: "Docs", url: "https://signal-kit.dev/docs" },
-            ],
-          },
-        ],
-      },
-    },
-  });
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("The seed is sample content for local development and does not run in production.");
+  }
+  const reset = process.argv.includes("--reset");
+  const content = JSON.parse(await fs.readFile(path.join(SEED, "content.json"), "utf8")) as SeedContent;
+  const mediaInfo = JSON.parse(await fs.readFile(path.join(SEED, "media.json"), "utf8")) as Record<string, { w: number; h: number; size: number }>;
+  const sample = await fs.readFile(path.join(SEED, "sample-article.md"), "utf8");
 
-  // poll
-  const poll = await prisma.poll.create({ data: { question: "Which retro tech keeps you inspired lately?", activeFrom: new Date() } });
-  const pollOptions = [
-    "CRT monitors",
-    "Synthwave soundtracks",
-    "Analog film cameras",
-    "Arcade cabinets",
-    "Mechanical keyboards",
-    "Modular synths",
-  ];
-  for (let i = 0; i < pollOptions.length; i++) {
-    await prisma.pollOption.create({ data: { pollId: poll.id, label: pollOptions[i], sort: i } });
+  if (reset) {
+    await prisma.blogPost.deleteMany({ where: { markdownPath: { startsWith: "blog/" }, coverImage: "seed" } });
+    await prisma.mediaAsset.deleteMany({ where: { key: { startsWith: "seed/" } } });
+  } else if ((await prisma.blogPost.count({ where: { coverImage: "seed" } })) > 0) {
+    console.log("Sample content is already here. Run `npm run seed -- --reset` to replace it.");
+    return;
   }
 
-  // quiz
-  const quiz = await prisma.quiz.create({ data: { question: "Which color temperature do classic Trinitron CRTs famously emit?", active: true } });
-  const quizOptionData = [
-    { id: "cool-white", label: "Cool white ~9300K" },
-    { id: "warm-white", label: "Warm white ~6500K" },
-    { id: "neutral", label: "Neutral 7500K" },
-    { id: "plasma-purple", label: "Deep plasma purple" },
-  ];
-  for (let i = 0; i < quizOptionData.length; i++) {
-    await prisma.quizOption.create({ data: { id: quizOptionData[i].id, quizId: quiz.id, label: quizOptionData[i].label, sort: i } });
-  }
-  await prisma.quiz.update({ where: { id: quiz.id }, data: { correctOptionId: quizOptionData[0].id } });
-
-  // survey
-  const survey = await prisma.survey.create({ data: { question: "What should I document next?", active: true } });
-  const surveyChoices = [
-    { id: "playdate", label: "Building Playdate games" },
-    { id: "crt-mods", label: "Restoring CRT displays" },
-    { id: "edge-rendering", label: "Edge rendering pipelines" },
-    { id: "synth", label: "Generative audio / visuals" },
-    { id: "process", label: "Daily dev process" },
-  ];
-  for (let i = 0; i < surveyChoices.length; i++) {
-    await prisma.surveyOption.create({ data: { id: surveyChoices[i].id, surveyId: survey.id, label: surveyChoices[i].label, sort: i } });
+  /* ---- images: copied to the local media folder and listed in the media library ---- */
+  const mediaDir = path.join(CONTENT, "media", "seed");
+  await fs.mkdir(mediaDir, { recursive: true });
+  for (const [name, info] of Object.entries(mediaInfo)) {
+    await fs.copyFile(path.join(SEED, "media", name), path.join(mediaDir, name));
+    const key = `seed/${name}`;
+    const data = { key, url: `/media/${key}`, name, mime: "image/webp", size: info.size, width: info.w, height: info.h, alt: "" };
+    await prisma.mediaAsset.upsert({ where: { key }, create: data, update: data });
   }
 
-  // scrapbook minimal seed
-  await prisma.scrapbookItem.createMany({
-    data: [
-      { imageUrl: "/images/gallery/cookies.jpg", caption: "cookies" },
-      { imageUrl: "/images/gallery/japan.jpg", caption: "japan" },
-      { imageUrl: "/images/gallery/kon.jpg", caption: "kon" },
-      { imageUrl: "/images/gallery/nichijou.jpg", caption: "nichijou" },
-      { imageUrl: "/images/gallery/popteen.jpg", caption: "popteen" },
-    ],
-    skipDuplicates: true,
-  });
+  /* ---- site copy, projects, settings ---- */
+  const kv = async (key: string, value: unknown) => {
+    const json = value as Prisma.InputJsonValue;
+    await prisma.settingsKV.upsert({ where: { key }, create: { key, value: json }, update: { value: json } });
+  };
+  await kv("v2.copy", CopyDocSchema.parse(content.copy));
+  await kv("v2.projects", ProjectsDocSchema.parse(content.projects));
+  await kv(
+    "v2.settings",
+    SettingsSchema.parse({
+      categories: content.categories,
+      aoc: { years: content.aoc },
+      tags: ["ssh", "github-actions", "docker", "hanbok", "postgres", "caching", "advent-of-code"],
+    }),
+  );
+
+  /* ---- posts ---- */
+  const make = async (p: {
+    title: string;
+    slug?: string;
+    date: string;
+    cat: string;
+    mins: number;
+    body: string;
+    status?: "DRAFT" | "PUBLISHED";
+    series?: string;
+    day?: number;
+    excerpt?: string;
+    tags?: string[];
+    hour?: number;
+  }) => {
+    const id = randomUUID();
+    const status = p.status ?? "PUBLISHED";
+    const markdownPath = await writeBody(id, status === "PUBLISHED" ? p.body : "");
+    const publishedAt = new Date(`${p.date}T${String(p.hour ?? 14).padStart(2, "0")}:00:00Z`);
+    await prisma.blogPost.create({
+      data: {
+        id,
+        title: p.title,
+        slug: p.slug ?? slugify(p.title),
+        excerpt: p.excerpt ?? "",
+        tags: p.tags ?? [],
+        coverImage: "seed", // marks rows this script made, so --reset removes only those
+        markdownPath,
+        status,
+        publishedAt: status === "PUBLISHED" ? publishedAt : null,
+        category: p.cat,
+        series: p.series ?? null,
+        seriesIndex: p.day ?? null,
+        readingMinutes: p.mins,
+        wordCount: p.mins * 220,
+        showOnHome: !p.series,
+        draft:
+          status === "DRAFT"
+            ? { title: p.title, slug: p.slug ?? slugify(p.title), excerpt: "", category: p.cat, tags: [], date: "", schedule: "", aocYear: "", aocDay: "", home: true, markdown: p.body }
+            : undefined,
+        draftUpdatedAt: status === "DRAFT" ? new Date() : null,
+      },
+    });
+  };
+
+  for (const p of content.posts) {
+    const isSample = p.title === SAMPLE_TITLE;
+    await make({
+      ...p,
+      slug: isSample ? SAMPLE_SLUG : undefined,
+      body: isSample ? sample : stub(p.title),
+      excerpt: isSample ? "The GitHub Actions key that deploys Hanbok can run one script, which understands two words: deploy a SHA, or roll back." : "",
+      tags: isSample ? ["ssh", "github-actions", "docker", "hanbok"] : [],
+    });
+  }
+  // Advent of Code: one post a day, collapsed into one series row per year on the articles page
+  for (const [year, days] of [["2026", 10], ["2025", 25]] as const) {
+    for (let d = 1; d <= days; d++) {
+      const title = `Advent of Code ${year}, day ${d}`;
+      await make({ title, date: `${year}-12-${String(d).padStart(2, "0")}`, cat: "aoc", mins: 3 + ((d * 5) % 6), body: stub(title), series: `aoc-${year}`, day: d, hour: 6 });
+    }
+  }
+  for (const d of content.drafts) {
+    if (d.status === "scheduled") {
+      // a scheduled post is a published one whose date has not come yet
+      const soon = new Date(Date.now() + 4 * 864e5).toISOString().slice(0, 10);
+      await make({ title: d.title, date: soon, cat: d.cat, mins: d.mins, body: stub(d.title) });
+    } else {
+      await make({ title: d.title, date: d.date, cat: d.cat, mins: d.mins, body: stub(d.title), status: "DRAFT" });
+    }
+  }
+
+  /* ---- example data for the sections fed by other services ---- */
+  await seedIntegrations(prisma);
+
+  const counts = await Promise.all([prisma.blogPost.count(), prisma.mediaAsset.count()]);
+  console.log(`Seeded sample content: ${counts[0]} posts, ${counts[1]} images, site copy, projects and settings.`);
 }
 
 main()
-  .then(async () => {
-    await prisma.$disconnect();
-  })
-  .catch(async (e) => {
+  .catch((e) => {
     console.error(e);
-    await prisma.$disconnect();
-    process.exit(1);
-  });
-
-
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());
