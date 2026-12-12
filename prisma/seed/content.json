@@ -1,0 +1,712 @@
+{
+  "copy": {
+    "text": {
+      "title": "James Crovo",
+      "desc": "Platform engineer. Notes on infrastructure, machine learning experiments and Advent of Code.",
+      "name": "James Crovo",
+      "name_ko": "민혁",
+      "nav_work": "work",
+      "nav_writing": "writing",
+      "nav_about": "about",
+      "hero": "Platform engineer. I build small products and run what's underneath them.",
+      "s1_t": "now",
+      "s1_s": "what I'm working on",
+      "s2_t": "activity",
+      "s2_s": "commits, last 12 months",
+      "s2_note": "from git history across 12 repos",
+      "s3_t": "before",
+      "s3_s": "things I've made",
+      "earlier": "Earlier: Sage, Chinese Room, Escape Room Maker, an online Connect Four, a Hangul drill, and a start page or three.",
+      "s4_t": "writing",
+      "s4_s": "posts",
+      "s5_t": "about",
+      "about": "I studied computer science at RPI with a focus on machine learning, wrote healthcare software at Epic and manufacturing software at Aegis, and now do platform engineering at GlobalAI, an AI infrastructure startup.\n\nOutside of work I build small products and run everything underneath them myself: a language study tool, a stock market for VTubers, a daily word game, a music player. I like the parts most people skip, like deploy scripts, backups, and figuring out why the server is slow at 5 a.m.\n\nThis site is where I write that down. Expect notes on infrastructure, machine learning experiments, and Advent of Code, with the occasional post about whatever I rebuilt after it broke.\n\nAway from the keyboard: guitar and bass, painting, cooking, chess, and too much Vocaloid.",
+      "miku": "39",
+      "wx_t": "watching",
+      "wx_s": "anime, from anilist",
+      "wx_done": "finished",
+      "wx_prog": "in progress",
+      "wx_plan": "planned",
+      "wx_fav": "favourite",
+      "wx_score": "score",
+      "wx_mean": "mean",
+      "wx_days": "days watched",
+      "wx_eps": "episodes",
+      "wx_h_genres": "genres",
+      "wx_h_favs": "favourites",
+      "wx_h_upd": "last updates",
+      "wx_cap": "from anilist",
+      "wx_upd": "list last updated",
+      "wx_open": "open list",
+      "s6_t": "telemetry",
+      "s6_s": "who has been here",
+      "s6_note": "visits / pageviews. online now includes you.",
+      "foot": "2026 James Crovo",
+      "badge": "James Crovo",
+      "keys": "j / k move · enter open · t theme",
+      "ui_back": "← writing",
+      "ui_all": "all posts →",
+      "ui_older": "older",
+      "ui_newer": "newer"
+    },
+    "toggles": {
+      "st_projects": true,
+      "st_posts": true,
+      "st_commits": true
+    },
+    "links": [
+      {
+        "label": "github",
+        "url": "https://github.com/"
+      },
+      {
+        "label": "linkedin",
+        "url": "https://www.linkedin.com/"
+      },
+      {
+        "label": "x",
+        "url": "https://x.com/"
+      },
+      {
+        "label": "rss",
+        "url": "/rss.xml"
+      }
+    ]
+  },
+  "projects": {
+    "now": [
+      {
+        "id": "hanbok",
+        "name": "Hanbok",
+        "desc": "Paste a sentence in Korean, Japanese or eight other languages and get it taken apart word by word.",
+        "long": "Grammar, vocabulary and conjugation for each word, plus flashcards, a tutor and live voice role-play.\n\nThe voice calls run over WebRTC; the server mints each call and hangs it up when the plan's minutes run out, so the API key never reaches the browser.",
+        "status": "live",
+        "since": "2024",
+        "linkLabel": "hanbokstudy.com",
+        "url": "https://hanbokstudy.com",
+        "src": "",
+        "stack": [
+          "Next.js",
+          "Express",
+          "MongoDB",
+          "Redis",
+          "Stripe",
+          "three LLM providers"
+        ],
+        "visible": true,
+        "shots": [
+          {
+            "src": "/media/seed/hanbok.webp",
+            "cap": "sentence breakdown",
+            "alt": "sentence breakdown",
+            "w": 1400,
+            "h": 964
+          },
+          {
+            "src": "/media/seed/hanbok-g1.webp",
+            "cap": "grammar cards",
+            "alt": "grammar cards",
+            "w": 582,
+            "h": 793
+          },
+          {
+            "src": "/media/seed/hanbok-g2.webp",
+            "cap": "flashcard study",
+            "alt": "flashcard study",
+            "w": 1143,
+            "h": 801
+          },
+          {
+            "src": "/media/seed/hanbok-g3.webp",
+            "cap": "study stats",
+            "alt": "study stats",
+            "w": 1113,
+            "h": 882
+          },
+          {
+            "src": "/media/seed/hanbok-g4.webp",
+            "cap": "lyrics analysis",
+            "alt": "lyrics analysis",
+            "w": 1552,
+            "h": 1005
+          },
+          {
+            "src": "/media/seed/hanbok-g5.webp",
+            "cap": "ai tutor",
+            "alt": "ai tutor",
+            "w": 1600,
+            "h": 935
+          }
+        ]
+      },
+      {
+        "id": "nasfaq",
+        "name": "NASFAQ",
+        "desc": "A stock market where the tickers are hololive VTubers. Prices follow each channel's real numbers.",
+        "long": "Started in college, rebuilt from scratch this year. Fair value settles daily from subscribers, views and growth; orders fill in ten-minute batches.\n\nCaching the asset board took one core from 112 to 8,261 requests a second.",
+        "status": "live",
+        "since": "2021",
+        "linkLabel": "v2, nov 2026",
+        "url": "",
+        "src": "",
+        "stack": [
+          "Next.js",
+          "Express",
+          "Go workers",
+          "Postgres + TimescaleDB",
+          "Redis",
+          "Kubernetes"
+        ],
+        "visible": true,
+        "shots": [
+          {
+            "src": "/media/seed/nasfaq-v1.webp",
+            "cap": "market index",
+            "alt": "market index",
+            "w": 1400,
+            "h": 875
+          },
+          {
+            "src": "/media/seed/nasfaq-v1-g1.webp",
+            "cap": "landing page",
+            "alt": "landing page",
+            "w": 1600,
+            "h": 1000
+          },
+          {
+            "src": "/media/seed/nasfaq-v1-g2.webp",
+            "cap": "coin charts",
+            "alt": "coin charts",
+            "w": 1600,
+            "h": 1000
+          },
+          {
+            "src": "/media/seed/nasfaq-v1-g3.webp",
+            "cap": "mutual funds",
+            "alt": "mutual funds",
+            "w": 1600,
+            "h": 1000
+          }
+        ]
+      },
+      {
+        "id": "scraple",
+        "name": "Scraple",
+        "desc": "A daily 5×5 Scrabble. Everyone gets the same tiles and one shot at the best board.",
+        "long": "Each day's puzzle is generated from the date, so a restart can't change it. A solver searches for the best possible board every morning with a trie, upper-bound pruning and a time limit, and that's the score you're chasing.",
+        "status": "live",
+        "since": "2025",
+        "linkLabel": "scraple.io",
+        "url": "https://scraple.io",
+        "src": "",
+        "stack": [
+          "Next.js",
+          "Express",
+          "Redis"
+        ],
+        "visible": true,
+        "shots": [
+          {
+            "src": "/media/seed/scraple.webp",
+            "cap": "finished board",
+            "alt": "finished board",
+            "w": 573,
+            "h": 566
+          }
+        ]
+      },
+      {
+        "id": "negi",
+        "name": "negi",
+        "desc": "A music player and library manager for people who still keep their own files.",
+        "long": "Local-first: SQLite, mpv for playback, and every change to the library goes through a reviewable batch. It learns taste from listening history without calling a model, and it has a 3D turntable because I wanted one.",
+        "status": "dev",
+        "since": "2026",
+        "linkLabel": "desktop",
+        "url": "",
+        "src": "",
+        "stack": [
+          "Electron",
+          "React",
+          "SQLite",
+          "mpv",
+          "Three.js"
+        ],
+        "visible": true,
+        "shots": [
+          {
+            "src": "/media/seed/negi.webp",
+            "cap": "now playing",
+            "alt": "now playing",
+            "w": 1400,
+            "h": 698
+          },
+          {
+            "src": "/media/seed/negi-g1.webp",
+            "cap": "listening home",
+            "alt": "listening home",
+            "w": 1600,
+            "h": 1217
+          },
+          {
+            "src": "/media/seed/negi-g2.webp",
+            "cap": "synced lyrics",
+            "alt": "synced lyrics",
+            "w": 1600,
+            "h": 800
+          },
+          {
+            "src": "/media/seed/negi-g3.webp",
+            "cap": "artist page",
+            "alt": "artist page",
+            "w": 1600,
+            "h": 1173
+          },
+          {
+            "src": "/media/seed/negi-g4.webp",
+            "cap": "library",
+            "alt": "library",
+            "w": 1600,
+            "h": 879
+          },
+          {
+            "src": "/media/seed/negi-g5.webp",
+            "cap": "themes",
+            "alt": "themes",
+            "w": 1600,
+            "h": 934
+          }
+        ]
+      },
+      {
+        "id": "lsatify",
+        "name": "LSATify",
+        "desc": "LSAT prep.",
+        "long": "",
+        "status": "dev",
+        "since": "",
+        "linkLabel": "",
+        "url": "",
+        "src": "",
+        "stack": [],
+        "visible": false,
+        "shots": []
+      }
+    ],
+    "before": [
+      {
+        "id": "shovel",
+        "name": "Shovel",
+        "desc": "A deep-work tracker with shared rooms, a journal and thirty-six themes.",
+        "long": "Goals, tasks, logged hours and a daily check-in, live across everyone in the room. Later grew a shared Markdown notebook with AI-generated flashcards and quizzes.",
+        "status": "archived",
+        "since": "2024",
+        "linkLabel": "",
+        "url": "",
+        "src": "",
+        "stack": [
+          "Next.js",
+          "Express",
+          "Postgres",
+          "Redis",
+          "socket.io",
+          "Stripe"
+        ],
+        "visible": true,
+        "shots": [
+          {
+            "src": "/media/seed/shovel.webp",
+            "cap": "light theme",
+            "alt": "light theme",
+            "w": 1400,
+            "h": 788
+          },
+          {
+            "src": "/media/seed/shovel-g1.webp",
+            "cap": "dark theme",
+            "alt": "dark theme",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "src": "/media/seed/shovel-g2.webp",
+            "cap": "violet theme",
+            "alt": "violet theme",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "src": "/media/seed/shovel-g3.webp",
+            "cap": "red theme",
+            "alt": "red theme",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "src": "/media/seed/shovel-g4.webp",
+            "cap": "blue theme",
+            "alt": "blue theme",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "src": "/media/seed/shovel-g5.webp",
+            "cap": "pink theme",
+            "alt": "pink theme",
+            "w": 1600,
+            "h": 900
+          }
+        ]
+      },
+      {
+        "id": "liminal",
+        "name": "Liminal Lounge",
+        "desc": "An anonymous imageboard where six language models post alongside people.",
+        "long": "Each model gets a persona and a turn every six minutes. An experiment in what models do when nobody is prompting them directly.",
+        "status": "archived",
+        "since": "2024",
+        "linkLabel": "",
+        "url": "",
+        "src": "",
+        "stack": [
+          "Next.js",
+          "Express",
+          "Postgres"
+        ],
+        "visible": true,
+        "shots": [
+          {
+            "src": "/media/seed/liminal.webp",
+            "cap": "a model's post",
+            "alt": "a model's post",
+            "w": 630,
+            "h": 237
+          }
+        ]
+      },
+      {
+        "id": "socrates",
+        "name": "Socrates",
+        "desc": "An AI plays a curious layperson and questions you until it finds the edge of what you know.",
+        "long": "Then it grades your understanding and tells you what to brush up on.",
+        "status": "archived",
+        "since": "2024",
+        "linkLabel": "",
+        "url": "",
+        "src": "",
+        "stack": [
+          "Next.js",
+          "Express",
+          "Postgres",
+          "Claude"
+        ],
+        "visible": true,
+        "shots": []
+      },
+      {
+        "id": "dodec",
+        "name": "dodec",
+        "desc": "A hotkey pop-up for asking Claude something without leaving what you're doing.",
+        "long": "",
+        "status": "archived",
+        "since": "2024",
+        "linkLabel": "",
+        "url": "",
+        "src": "",
+        "stack": [
+          "Python",
+          "PyQt5"
+        ],
+        "visible": true,
+        "shots": [
+          {
+            "src": "/media/seed/dodec.webp",
+            "cap": "over github",
+            "alt": "over github",
+            "w": 1400,
+            "h": 697
+          },
+          {
+            "src": "/media/seed/dodec-g1.webp",
+            "cap": "first sketch",
+            "alt": "first sketch",
+            "w": 932,
+            "h": 869
+          }
+        ]
+      },
+      {
+        "id": "buckshot",
+        "name": "Buckshot",
+        "desc": "Tailors your resume and cover letter to each job posting in one click.",
+        "long": "",
+        "status": "archived",
+        "since": "2023",
+        "linkLabel": "",
+        "url": "",
+        "src": "",
+        "stack": [
+          "SvelteKit",
+          "Express",
+          "Postgres"
+        ],
+        "visible": true,
+        "shots": [
+          {
+            "src": "/media/seed/buckshot.webp",
+            "cap": "editor",
+            "alt": "editor",
+            "w": 1400,
+            "h": 789
+          },
+          {
+            "src": "/media/seed/buckshot-g1.webp",
+            "cap": "plain input",
+            "alt": "plain input",
+            "w": 1015,
+            "h": 779
+          },
+          {
+            "src": "/media/seed/buckshot-g2.webp",
+            "cap": "generated resume",
+            "alt": "generated resume",
+            "w": 997,
+            "h": 732
+          },
+          {
+            "src": "/media/seed/buckshot-g3.webp",
+            "cap": "skill editing",
+            "alt": "skill editing",
+            "w": 897,
+            "h": 739
+          }
+        ]
+      },
+      {
+        "id": "yoyomi",
+        "name": "yoyomi",
+        "desc": "A calmer reader for imageboards.",
+        "long": "",
+        "status": "archived",
+        "since": "2019",
+        "linkLabel": "",
+        "url": "",
+        "src": "",
+        "stack": [
+          "React",
+          "Redux"
+        ],
+        "visible": true,
+        "shots": [
+          {
+            "src": "/media/seed/yoyomi.webp",
+            "cap": "board catalog",
+            "alt": "board catalog",
+            "w": 1400,
+            "h": 788
+          },
+          {
+            "src": "/media/seed/yoyomi-g1.webp",
+            "cap": "landing",
+            "alt": "landing",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "src": "/media/seed/yoyomi-g2.webp",
+            "cap": "image viewer",
+            "alt": "image viewer",
+            "w": 1600,
+            "h": 900
+          }
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "infra",
+      "name": "infra"
+    },
+    {
+      "id": "ml",
+      "name": "research & ml"
+    },
+    {
+      "id": "aoc",
+      "name": "advent of code"
+    }
+  ],
+  "aoc": {
+    "2026": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "2025": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      1
+    ]
+  },
+  "posts": [
+    {
+      "date": "2026-12-08",
+      "title": "Advent of Code 2026, week one",
+      "cat": "aoc",
+      "mins": 9
+    },
+    {
+      "date": "2026-12-02",
+      "title": "A deploy key that can only say two words",
+      "cat": "infra",
+      "mins": 11
+    },
+    {
+      "date": "2026-11-24",
+      "title": "112 to 8,261 requests a second on one core",
+      "cat": "infra",
+      "mins": 14
+    },
+    {
+      "date": "2026-11-18",
+      "title": "A market price nobody can reverse-engineer",
+      "cat": "ml",
+      "mins": 12
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Moving media from S3 to R2 without breaking old links",
+      "cat": "infra",
+      "mins": 8
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Rebuilding everything after the server got hacked",
+      "cat": "infra",
+      "mins": 16
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Solving a 5×5 Scrabble board with a trie and a clock",
+      "cat": "ml",
+      "mins": 13
+    },
+    {
+      "date": "2026-10-09",
+      "title": "Deploys that check their own pulse and roll back",
+      "cat": "infra",
+      "mins": 10
+    },
+    {
+      "date": "2026-09-17",
+      "title": "Pinning a grammar mistake to its exact characters",
+      "cat": "ml",
+      "mins": 9
+    },
+    {
+      "date": "2026-08-30",
+      "title": "Taste without a model: learning what I like from play counts",
+      "cat": "ml",
+      "mins": 11
+    },
+    {
+      "date": "2025-12-26",
+      "title": "Advent of Code 2025, looking back",
+      "cat": "aoc",
+      "mins": 7
+    },
+    {
+      "date": "2024-11-02",
+      "title": "What six language models do on an imageboard",
+      "cat": "ml",
+      "mins": 10
+    }
+  ],
+  "drafts": [
+    {
+      "id": "d-aoc-wk2",
+      "date": "2026-12-12",
+      "title": "Advent of Code 2026, week two",
+      "cat": "aoc",
+      "mins": 4,
+      "status": "draft",
+      "edited": "12 min ago",
+      "words": 860,
+      "series": "advent of code 2026"
+    },
+    {
+      "id": "d-5am",
+      "date": "2026-12-10",
+      "title": "What the 5 a.m. load spike turned out to be",
+      "cat": "infra",
+      "mins": 6,
+      "status": "draft",
+      "edited": "2 days ago",
+      "words": 1420
+    },
+    {
+      "id": "d-backups",
+      "date": "2026-11-29",
+      "title": "Backups I have actually restored from",
+      "cat": "infra",
+      "mins": 3,
+      "status": "draft",
+      "edited": "13 days ago",
+      "words": 610
+    },
+    {
+      "id": "s-mpv",
+      "date": "2026-12-16",
+      "title": "Running mpv inside Electron without losing frames",
+      "cat": "ml",
+      "mins": 9,
+      "status": "scheduled",
+      "words": 2180
+    }
+  ]
+}

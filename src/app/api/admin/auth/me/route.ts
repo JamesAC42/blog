@@ -1,16 +1,10 @@
 import { NextResponse } from "next/server";
-import { getAuthCookieName, verifyAdminJwt } from "@/lib/auth";
+import type { MeResponse } from "@/lib/admin/api-types";
+import { getAdminSession } from "@/lib/auth-server";
 
-export async function GET(request: Request) {
-  const token = (request.headers.get("cookie") || "")
-    .split(";")
-    .map((s) => s.trim())
-    .find((c) => c.startsWith(`${getAuthCookieName()}=`))
-    ?.split("=")?.[1];
-  const payload = token ? await verifyAdminJwt(token) : null;
-  const isAdmin = !!payload;
-  return NextResponse.json({ isAdmin });
+/* GET -> { username } or 401. */
+export async function GET() {
+  const session = await getAdminSession();
+  if (!session) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ username: session.sub } satisfies MeResponse, { headers: { "Cache-Control": "no-store" } });
 }
-
-
-

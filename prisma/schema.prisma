@@ -1,4 +1,10 @@
-// Prisma schema for jamescrovo.com homepage data and admin flows
+// Prisma schema for jamescrovo.com.
+//
+// The 2026 redesign keeps site copy, projects and settings as JSON documents in
+// SettingsKV (keys prefixed "v2."), posts in BlogPost, and adds PostRevision and
+// MediaAsset. The models of the previous site (guestbook, polls, quizzes, surveys,
+// diary, scrapbook, about page, comments) are no longer used by the app but stay
+// here so that no migration ever drops their tables or data.
 
 generator client {
   provider = "prisma-client-js"
@@ -177,9 +183,54 @@ model BlogPost {
   createdAt    DateTime        @default(now())
   comments     Comment[]
 
+  // 2026 redesign. The published body stays in the file at markdownPath;
+  // `draft` is the editor's working copy (title, details and markdown) and is
+  // only copied over the live columns and the file when the post is published.
+  category       String?
+  series         String?
+  seriesIndex    Int?
+  readingMinutes Int       @default(0)
+  wordCount      Int       @default(0)
+  showOnHome     Boolean   @default(true)
+  draft          Json?
+  draftUpdatedAt DateTime?
+  revisions      PostRevision[]
+
   @@index([publishedAt])
   @@index([isFeatured])
   @@index([title])
+  @@index([category])
+  @@index([series])
+}
+
+/// A saved version of a post from the editor's history.
+model PostRevision {
+  id        String   @id @default(uuid())
+  post      BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    String
+  kind      String   // autosave | manual | publish | restore
+  title     String
+  markdown  String
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([postId, createdAt])
+}
+
+/// An uploaded file (object storage in production, local disk in development).
+model MediaAsset {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  url       String
+  name      String
+  mime      String
+  size      Int
+  width     Int?
+  height    Int?
+  alt       String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model Comment {

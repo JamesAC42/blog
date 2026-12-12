@@ -19,7 +19,8 @@
 /.next/
 /out/
 
-content/
+# posts and local uploads written at runtime (only the top-level folder: src/lib/content is source)
+/content/
 
 # production
 /build
@@ -43,3 +44,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# extra dev build folders (NEXT_DIST_DIR)
+/.next-*/

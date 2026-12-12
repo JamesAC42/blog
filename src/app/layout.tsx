@@ -1,66 +1,44 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import { ScreenOverlay } from "@/components/ScreenOverlay/ScreenOverlay";
-import { 
-  absoluteBeauty, 
-  adelia, 
-  checkpoint, 
-  cuteNotes, 
-  missFajardose, 
-  nunito, 
-  starborn,
-  notoSansJP,
-  pixelMix,
-  chalktastic,
-  chewy,
-  sourGummy,
-  deadCRT,
-  miracode
-} from "@/styles/fonts";
+import type { Metadata, Viewport } from "next";
+import { getCopy } from "@/lib/content/site";
+import "@/styles/base.css";
 
-export const metadata: Metadata = {
-  title: "James Crovo",
-  description: "Blog, Journal, Gallery, Projects by James Crovo",
-  icons: {
-    icon: "/favicon.ico",
-  },
-  openGraph: {
-    title: "James Crovo",
-    description: "Blog, Journal, Gallery, Projects by James Crovo",
-    url: "https://jamescrovo.com",
-  },
+// Every page reads its content from the database at request time.
+export const dynamic = "force-dynamic";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://jamescrovo.com";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { text } = await getCopy();
+  const title = text.title;
+  const description = text.desc || undefined;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: title, template: `%s · ${title}` },
+    description,
+    openGraph: { title, description, type: "website", siteName: title },
+    alternates: { types: { "application/rss+xml": "/rss.xml" } },
+  };
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f5f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1211" },
+  ],
 };
 
-const fonts = [
-  cuteNotes, 
-  absoluteBeauty, 
-  missFajardose, 
-  nunito, 
-  adelia, 
-  checkpoint, 
-  starborn,
-  notoSansJP,
-  pixelMix,
-  chalktastic,
-  chewy,
-  sourGummy,
-  deadCRT,
-  miracode
-];
+// Runs before first paint so a saved theme never flashes the other one.
+const THEME_BOOT = `try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t)}catch(e){}`;
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const fontClasses = fonts.map((f) => f.variable).join(" ");
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={fontClasses}>
-      <body>  
-        <script defer src="https://umami.fukuin.dev/script.js" data-website-id="fbc72b8a-e538-45da-817a-f13ba83a2d0e"></script>
-        <ScreenOverlay />
-        {children}
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
