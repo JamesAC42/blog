@@ -78,7 +78,6 @@
 .sg-cur { display: inline-block; overflow: hidden; height: 11px; }
 .sg-cur > span { display: block; }
 .sg-cap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
-.sg-note { white-space: nowrap; color: var(--muted); opacity: .7; }
 .sg-prog { position: relative; flex: 1 1 60px; min-width: 40px; max-width: 220px; margin-left: auto; height: 11px; cursor: pointer; touch-action: none; }
 .sg-prog::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--faint); }
 .sg-thumb { position: absolute; top: 4px; left: 0; height: 3px; border-radius: 3px; background: var(--ink); width: 20%; }

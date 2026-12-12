@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   // Lets several dev servers share one checkout (each with its own NEXT_DIST_DIR).
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  // Uploads pass through the proxy (src/proxy.ts), which buffers request bodies.
+  // The media API accepts images up to 10 MB; leave room for the multipart framing.
+  experimental: { proxyClientMaxBodySize: "11mb" },
   images: {
     remotePatterns: [
       // Cloudflare R2: r2.dev dev URLs and the custom media domain

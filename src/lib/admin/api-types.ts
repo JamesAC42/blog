@@ -64,15 +64,21 @@ export type AdminPost = {
   week: number[] | null;
 };
 export type PostListResponse = { posts: AdminPost[] };
-export type PostCreateResponse = { post: AdminPost; draft: PostDraft };
+/** Something that stops a working copy from being published (422 from publish / schedule, and listed with every save). */
+export type PostIssue = { field: "title" | "slug" | "markdown" | "schedule" | "aoc"; message: string };
+/** POST body (optional): a first working copy for the new draft. */
+export type PostCreateRequest = { draft?: PostDraft };
+export type PostCreateResponse = { post: AdminPost; draft: PostDraft; issues?: PostIssue[] };
 export type PostResponse = {
   post: AdminPost;
   /** the editor's working copy (equals what is live when there are no unpublished changes) */
   draft: PostDraft;
+  /** what would stop this working copy from being published; empty when it can go out */
+  issues?: PostIssue[];
 };
 export type PostSaveAction = "autosave" | "save" | "publish" | "schedule" | "unpublish";
 export type PostSaveRequest = { draft: PostDraft; action: PostSaveAction };
-export type PostSaveResponse = { post: AdminPost; draft: PostDraft; savedAt: string };
+export type PostSaveResponse = { post: AdminPost; draft: PostDraft; savedAt: string; issues?: PostIssue[] };
 export type RevisionDTO = { id: string; kind: string; title: string; createdAt: string; words: number };
 export type RevisionListResponse = { revisions: RevisionDTO[] };
 export type RevisionResponse = { revision: RevisionDTO & { markdown: string; meta: Partial<PostDraft> | null } };

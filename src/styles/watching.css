@@ -1,4 +1,3 @@
-[data-anilist="off"] #home > #watching, [data-anilist="off"] #home > .dv-g { display: none !important; }
 .wx { --wx-hair: color-mix(in srgb, var(--ink) 14%, transparent); --wx-ring: color-mix(in srgb, var(--ink) 34%, transparent); --wx-t: 160ms; position: relative; color: var(--ink); font-family: var(--body); max-width: 100%; min-width: 0; }
 .wx *, .wx *::before, .wx *::after { box-sizing: border-box; }
 .wx-m { font-family: var(--mono); font-size: 11px; line-height: 16px; letter-spacing: 0; font-variant-numeric: tabular-nums; }

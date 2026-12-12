@@ -165,23 +165,6 @@ code, pre { font-family: var(--mono); }
   .home .grid, .home .dv, .site-head.grid, .site-foot.grid { grid-template-columns: var(--gutter) minmax(0, 1fr); }
 }
 
-.strip {
-  border-bottom: 1px solid var(--faint);
-  font-family: var(--mono);
-  font-size: var(--fs-mono-s);
-  letter-spacing: var(--tr-mono);
-  color: var(--muted);
-  line-height: var(--lh-meta);
-}
-.strip-in {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 2px 24px;
-  padding-block: 6px;
-}
-
 .site-head { padding-top: 28px; }
 .site-head .name {
   font-family: var(--display);
@@ -433,16 +416,6 @@ main { display: block; }
 .panel p + p { margin-top: 12px; }
 .elsewhere .k { color: var(--muted); margin-right: 12px; }
 .panel .links { margin-top: 6px; display: flex; gap: 20px; flex-wrap: wrap; }
-.placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 7;
-  border: 1px solid var(--faint);
-  border-radius: 2px;
-  color: var(--muted);
-  margin-bottom: 20px;
-}
-.note-to-james { color: var(--muted); font-style: italic; }
 .earlier { margin-top: 22px; font-size: var(--fs-small); color: var(--muted); }
 
 /* ---------- writing ---------- */

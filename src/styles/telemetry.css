@@ -6,21 +6,16 @@
 .tx-mapwrap { min-width: 0; }
 .tx-map { display: block; width: 100%; height: auto; overflow: visible; -webkit-tap-highlight-color: transparent; }
 .tx-land { fill: none; stroke: var(--tx-land); stroke-width: 3.6; stroke-linecap: round; transition: opacity .25s var(--ease); }
-.tx-c { fill: none; stroke: var(--accent); stroke-linecap: round; transition: opacity .25s var(--ease), stroke-width .25s var(--ease); }
-.tx-c-us { stroke-width: 6.8; }
-.tx-c-cn { stroke-width: 6; opacity: .82; }
-.tx-c-iq, .tx-c-sg { stroke-width: 5.4; opacity: .68; }
-.tx-c-kr { stroke-width: 4.8; opacity: .56; }
+/* lit countries: stroke width and opacity come per country from the markup (--tx-sw, --tx-swm on phones, --tx-o) */
+.tx-c { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-width: var(--tx-sw, 4.8); opacity: var(--tx-o, 1); transition: opacity .25s var(--ease), stroke-width .25s var(--ease); }
 .tx-hit { fill: none; stroke: transparent; stroke-width: 12; stroke-linecap: square; pointer-events: stroke; cursor: crosshair; }
 .tx-ring { fill: none; stroke: var(--accent); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: .35; transform-box: fill-box; transform-origin: center; pointer-events: none; transition: opacity .25s var(--ease); }
-.tx-ring-sg { r: 7; }
 .tx-run .tx-ring { animation: tx-pulse 3.2s var(--ease) infinite; }
-.tx-run .tx-ring-cn { animation-delay: .6s; } .tx-run .tx-ring-iq { animation-delay: 1.2s; } .tx-run .tx-ring-sg { animation-delay: 1.8s; } .tx-run .tx-ring-kr { animation-delay: 2.4s; }
 @keyframes tx-pulse { 0% { transform: scale(.6); opacity: .7; } 70%, 100% { transform: scale(2.4); opacity: 0; } }
 .tx-tel[data-tx-hl] .tx-land { opacity: .45; }
 .tx-tel[data-tx-hl] .tx-c, .tx-tel[data-tx-hl] .tx-ring { opacity: .14; }
-.tx-tel[data-tx-hl="us"] .tx-c-us, .tx-tel[data-tx-hl="cn"] .tx-c-cn, .tx-tel[data-tx-hl="iq"] .tx-c-iq, .tx-tel[data-tx-hl="sg"] .tx-c-sg, .tx-tel[data-tx-hl="kr"] .tx-c-kr { opacity: 1; stroke-width: 7.2; }
-.tx-tel[data-tx-hl="us"] .tx-ring-us, .tx-tel[data-tx-hl="cn"] .tx-ring-cn, .tx-tel[data-tx-hl="iq"] .tx-ring-iq, .tx-tel[data-tx-hl="sg"] .tx-ring-sg, .tx-tel[data-tx-hl="kr"] .tx-ring-kr { opacity: .9; }
+.tx-tel[data-tx-hl] .tx-c.tx-on { opacity: 1; stroke-width: 7.2; }
+.tx-tel[data-tx-hl] .tx-ring.tx-on { opacity: .9; }
 .tx-ro { margin: 10px 0 0; line-height: 16px; color: var(--muted); min-height: 16px; display: flex; gap: 8px; align-items: center; }
 .tx-ro b { font-weight: 400; color: var(--ink); }
 .tx-ro::before { content: ""; width: 9px; height: 9px; flex: none; background: linear-gradient(var(--muted), var(--muted)) center / 9px 1px no-repeat, linear-gradient(var(--muted), var(--muted)) center / 1px 9px no-repeat; }
@@ -87,7 +82,7 @@
   .tx-dial { flex: none; }
   .tx-tel { --tx-land: color-mix(in srgb, var(--ink) 30%, transparent); }
   .tx-land { stroke-width: 5.6; }
-  .tx-c-us { stroke-width: 8.8; } .tx-c-cn { stroke-width: 8; } .tx-c-iq, .tx-c-sg { stroke-width: 7.6; } .tx-c-kr { stroke-width: 7; }
+  .tx-c { stroke-width: var(--tx-swm, 7); }
   .tx-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
   .tx-cells + .tx-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
