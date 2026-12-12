@@ -58,4 +58,13 @@ ALTER TABLE "PostRevision" ADD CONSTRAINT "PostRevision_postId_fkey" FOREIGN KEY
 -- The redesigned site launches with no content. Posts that were live on the
 -- previous site go back to drafts: nothing is deleted, and publishedAt keeps
 -- each post's original date, so it can be published again from the admin as is.
+--
+-- Their ids are written down first, so this step can be undone exactly:
+--   UPDATE "BlogPost" SET "status" = 'PUBLISHED' WHERE "id" IN (
+--     SELECT jsonb_array_elements_text("value") FROM "SettingsKV" WHERE "key" = 'v2.launch.was-published');
+INSERT INTO "SettingsKV" ("key", "value", "updatedAt")
+SELECT 'v2.launch.was-published', COALESCE(jsonb_agg("id"), '[]'::jsonb), CURRENT_TIMESTAMP
+FROM "BlogPost" WHERE "status" = 'PUBLISHED'
+ON CONFLICT ("key") DO NOTHING;
+
 UPDATE "BlogPost" SET "status" = 'DRAFT' WHERE "status" = 'PUBLISHED';

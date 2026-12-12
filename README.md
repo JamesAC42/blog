@@ -112,7 +112,9 @@ files.
 ### Moving from the previous site
 
 The `redesign` migration only adds tables and columns, and it sets every
-published post back to draft with its original date kept. Nothing is deleted:
+published post back to draft with its original date kept (their ids are
+recorded under `v2.launch.was-published`, and the migration file shows the
+one statement that undoes it). Nothing is deleted:
 the old site's tables stay in the database, unused. Republishing a post from
 the admin puts it back at `/articles/<slug>` under its original date, and
 `/blog/<slug>` redirects there.
